@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Ecommerce Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1784458017447">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index.html" class="logo">Ecommerce<span>Store</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Shop</a>
+      <a href="/cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <span id="nav-auth-slot"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 class="page-title">📊 AI Demand & Pricing Dashboard</h2>
+  <p class="page-sub">Forecasts built from real order velocity (last 7 vs. previous 7 days) — a genuine, explainable heuristic you can later swap for a trained ML model or an LLM-based forecaster.</p>
+
+  <div id="dashboard-content">Loading…</div>
+</div>
+
+<script src="/js/app.js?v=1784458017447"></script>
+<script src="/js/admin.js?v=1784458017447"></script>
+</body>
+</html>

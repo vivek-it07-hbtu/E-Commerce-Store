@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders - Ecommerce Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght;700&family=Inter:wght;500;600;700&family=JetBrains+Mono:wght;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1784458017455">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index.html" class="logo">Ecommerce<span>Store</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Shop</a>
+      <a href="/cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <span id="nav-auth-slot"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <h2 class="page-title">My Orders</h2>
+  <div id="orders-list"></div>
+</div>
+
+<script src="/js/app.js?v=1784458017455"></script>
+<script>
+async function loadOrders() {
+  const list = document.getElementById('orders-list');
+  if (!getUser()) {
+    list.innerHTML = '<div class="empty-state">Please <a href="/login.html">login</a> to view your orders.</div>';
+    return;
+  }
+  try {
+    const orders = await apiFetch('/orders/my');
+    if (!orders.length) {
+      list.innerHTML = '<div class="empty-state">No orders yet. <a href="/index.html">Start shopping</a></div>';
+      return;
+    }
+    
+    // Helper to generate tracking timeline HTML based on status
+    const generateTracker = (status) => {
+      const stages = [
+        { state: 'Processing', title: 'Order Processed', desc: 'We are preparing your order.', loc: 'Warehouse, Mumbai' },
+        { state: 'Shipped', title: 'Shipped', desc: 'Your order is on the way.', loc: 'Transit Hub, Delhi' },
+        { state: 'Out for Delivery', title: 'Out for Delivery', desc: 'Out for delivery today.', loc: 'Local Facility, Your City' },
+        { state: 'Delivered', title: 'Delivered', desc: 'Package was delivered successfully.', loc: 'Your Address' }
+      ];
+      
+      let currentIndex = stages.findIndex(s => s.state === status);
+      if (currentIndex === -1) currentIndex = 3; // default delivered
+      
+      let html = '<div class="tracking-timeline">';
+      stages.forEach((s, i) => {
+        const isCompleted = i <= currentIndex;
+        html += `
+          <div class="track-step ${isCompleted ? 'completed' : ''}">
+            <div class="track-icon"></div>
+            <div class="track-info">
+              <h4>${s.title}</h4>
+              <p>${s.desc}</p>
+              ${isCompleted ? `<div class="track-loc">📍 ${s.loc}</div>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      return html;
+    };
+
+    list.innerHTML = orders.map(o => `
+      <div class="order-card">
+        <div class="order-header">
+          <span>Order #${o.id}</span>
+          <span class="order-status">${o.status}</span>
+        </div>
+        ${o.items.map(i => `<div style="display:flex; justify-content:space-between; padding:4px 0;">
+          <span>${i.name} × ${i.quantity}</span><span>₹${i.price * i.quantity}</span>
+        </div>`).join('')}
+        <div style="border-top:1px solid var(--border); margin-top:10px; padding-top:10px; font-weight:700; display:flex; justify-content:space-between;">
+          <span>Total</span><span>₹${o.total}</span>
+        </div>
+        
+        <div class="track-btn-wrap">
+          <button class="track-btn" onclick="toggleTracking(${o.id})">📍 Track Order</button>
+        </div>
+        <div class="tracking-container" id="track-${o.id}">
+          ${generateTracker(o.status)}
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    list.innerHTML = `<p class="error-msg">${err.message}</p>`;
+  }
+}
+
+window.toggleTracking = function(orderId) {
+  const container = document.getElementById('track-' + orderId);
+  container.classList.toggle('active');
+};
+
+loadOrders();
+</script>
+</body>
+</html>

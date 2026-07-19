@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecommerce Store — Everyday Essentials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1784458017450">
+</head>
+<body>
+
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker-track">Loading today's rates…</div>
+</div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index.html" class="logo">Ecommerce<span>Store</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Shop</a>
+      <a href="/cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <span id="nav-auth-slot"></span>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="hero-eyebrow">▲ Aaj Ka Bazaar — everyday essentials</div>
+      <h1><span>Sab kuch, ek jagah.</span><br>Daily needs, honest prices.</h1>
+      <p>Electronics, fashion, home & kitchen, fitness and books — curated for real life, backed by an AI that actually helps you find the right thing.</p>
+    </div>
+    <div class="hero-stat">
+      <div class="big">12+</div>
+      <div class="label">Categories stocked daily</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Try: cheap running shoes, kitchen items under 1000...">
+    <button id="search-btn">Search</button>
+  </div>
+  <div class="search-hint">🤖 AI-POWERED SEARCH — understands natural phrases like "cheap" or "under 1000"</div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="grid" id="product-grid"></div>
+</div>
+
+<script src="/js/app.js?v=1784458017450"></script>
+<script src="/js/index.js?v=1784458017450"></script>
+</body>
+</html>

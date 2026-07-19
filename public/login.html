@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Ecommerce Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght;700&family=Inter:wght;500;600;700&family=JetBrains+Mono:wght;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1784458017452">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="/index.html" class="logo">Ecommerce<span>Store</span></a>
+    <div class="nav-links">
+      <a href="/index.html">Shop</a>
+      <a href="/cart.html">Cart <span class="cart-badge" id="cart-count">0</span></a>
+      <span id="nav-auth-slot"></span>
+    </div>
+  </div>
+</nav>
+
+<style>
+  body { overflow: hidden; } /* hide scrollbar for split view */
+  .navbar { position: absolute; width: 100%; top: 20px; z-index: 100; margin-bottom: 0; }
+  
+  .split-layout {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+  }
+  
+  .split-left {
+    flex: 1;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f4f7fb 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    overflow: hidden;
+  }
+  .split-left::before {
+    content: ''; position: absolute; width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(99,102,241,0.2) 0%, transparent 60%);
+    top: -200px; left: -200px; border-radius: 50%; filter: blur(40px);
+  }
+  .split-left::after {
+    content: ''; position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 60%);
+    bottom: -100px; right: -100px; border-radius: 50%; filter: blur(40px);
+  }
+  
+  .split-left h1 {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+  }
+  .split-left h1 span {
+    background: linear-gradient(135deg, var(--accent), #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .split-left p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 400px;
+    position: relative; z-index: 2;
+  }
+  
+  .split-right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+  
+  .auth-wrap {
+    width: 100%;
+    max-width: 440px;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 40px;
+  }
+  
+  @media (max-width: 900px) {
+    .split-left { display: none; }
+    body { overflow: auto; background: var(--bg-main); }
+    .split-right { background: transparent; padding-top: 100px; align-items: flex-start; }
+    .auth-wrap { background: #fff; box-shadow: var(--shadow-lg); border: 1px solid var(--border); margin: 0 auto 60px; border-radius: var(--radius-lg); }
+  }
+</style>
+
+<div class="split-layout">
+  <div class="split-left">
+    <h1>Welcome back to<br><span>Ecommerce</span> Store.</h1>
+    <p>Discover thousands of everyday essentials curated just for you. Log in to access personalized AI recommendations and track your orders.</p>
+  </div>
+  <div class="split-right">
+    <div class="auth-wrap">
+      <h2>Log in</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" id="email" required placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button class="btn btn-accent btn-block" type="submit">Sign In</button>
+        <div id="msg"></div>
+      </form>
+      <div class="auth-switch">Don't have an account? <a href="/register.html">Register here</a></div>
+      <div class="admin-hint">Admin demo: <b>admin@ecommerce.com</b> / <b>admin123</b></div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js?v=1784458017452"></script>
+<script>
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('msg');
+  try {
+    const data = await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    setSession(data.token, data.user);
+    window.location.href = '/index.html';
+  } catch (err) {
+    msg.innerHTML = `<p class="error-msg">Invalid email or password.</p>`;
+  }
+});
+</script>
+</body>
+</html>

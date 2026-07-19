@@ -1,4 +1,4 @@
-# 🛒 CodeAlpha Store — "Mandi Board" Edition (Task 1)
+# 🛒 CodeAlpha Store — "Aaj Ka Bazaar — everyday essentials"
 
 A full-stack e-commerce store built for the CodeAlpha Full Stack Development internship,
 with a distinctive market-inspired visual design and four real AI features.
